@@ -10,7 +10,7 @@ I build practical tools that make software behavior easier to understand: what a
 
 | Project | Problem it tackles | Engineering focus |
 | --- | --- | --- |
-| [Lantern](https://github.com/charlesfavourx/lantern) | Background workers crash or finish too late | SQLite transactions, fenced leases, retries, dead letters |
+| [Lantern](https://github.com/charlesfavourx/lantern) | Background workers crash or finish too late | Operations dashboard, worker supervision, fenced leases, crash recovery |
 | [Stillwater](https://github.com/charlesfavourx/stillwater) | Event histories need replay and integrity checks | Hash-linked journal, optimistic concurrency, projection checkpoints |
 | [Wayfinder](https://github.com/charlesfavourx/wayfinder) | Dependencies and shared resources delay delivery | Critical-path analysis, deterministic scheduling, Gantt reports |
 | [Switchyard](https://github.com/charlesfavourx/switchyard) | Feature decisions are hard to explain | Sticky cohorts, prerequisite flags, atomic snapshots, decision traces |
@@ -20,7 +20,7 @@ I build practical tools that make software behavior easier to understand: what a
 
 ### Reliability under failure
 
-**Lantern** distinguishes a job's identity from a worker's authority to complete it. Expired or replaced lease tokens cannot acknowledge work. Its tests include contention across separate database connections.
+**Lantern** is a background-job platform with a live dashboard, JSON API, supervised workers, dead-letter replay, and Docker deployment files. Its tests include competing database connections, killed-worker recovery, and lease renewal. A reproducible benchmark records the environment and limits behind its throughput measurement.
 
 **Stillwater** separates event history from rebuildable projections. Verification catches changed payloads and broken links; externally pinned heads can also detect truncation. The documentation explains why hash chains alone are not proof against a full rewrite.
 

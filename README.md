@@ -1,35 +1,41 @@
-<div align="center">
+# Charles Favour
 
-# Charlesfavourx
+Building practical developer tools and exploring how software systems fit together.
 
-**Exploring Web3. Building useful tools. Learning along the way.**
+[Projects](https://github.com/charlesfavourx?tab=repositories) · [Contract Sentinel](https://github.com/charlesfavourx/contract-sentinel)
 
-[Explore my repositories](https://github.com/charlesfavourx?tab=repositories) · [Follow my journey](https://github.com/charlesfavourx)
+## Featured project
 
-</div>
+### [Contract Sentinel](https://github.com/charlesfavourx/contract-sentinel)
 
----
+A Python command-line tool that helps API maintainers spot compatibility regressions between OpenAPI specifications before releasing changes.
 
-### About me
+- **Directional analysis:** checks request inputs and response outputs against different compatibility rules.
+- **Schema traversal:** handles nested objects, arrays, and recursive local references.
+- **Release workflows:** produces text, JSON, and Markdown reports with configurable CI exit policies.
+- **Engineering foundation:** 13 initial regression tests, example specifications, documentation, and a Python version matrix in GitHub Actions.
 
-I'm a curious builder at the beginning of my coding journey, interested in Web3 and tools that solve everyday problems. I use this space to share projects, document what I learn, and improve through hands-on experience.
+**Status:** early-stage open source. The supported checks and known limitations are documented in the repository.
 
-### My approach
+```sh
+git clone https://github.com/charlesfavourx/contract-sentinel.git
+cd contract-sentinel
+python -m contract_sentinel examples/before.json examples/after.json --format markdown
+```
 
-- Start with a useful idea and learn the skills to bring it to life.
-- Keep projects clear, documented, and easy to try.
-- Welcome feedback and improve one step at a time.
+The example intentionally demonstrates a breaking response enum change and exits with status 1.
 
-### What's next
+## What I’m working on
 
-- Exploring how Web3 applications work.
-- Turning practical ideas into small, useful tools.
-- Growing a collection of projects and learning notes as I develop my skills.
+- API contracts, compatibility checks, and developer experience.
+- Python command-line tools, regression tests, and useful technical documentation.
+- Learning from open-source projects and contributing focused, reproducible improvements.
+- Exploring Web3 and agent tooling through hands-on projects.
 
----
+## How I build
 
-<div align="center">
+Start with a concrete problem, ship a usable first version, document its boundaries, and improve it with tests and feedback.
 
-Thanks for visiting.
+## Open-source interests
 
-</div>
+Interested in documentation improvements, minimal bug reproductions, regression tests, and API tooling. For Contract Sentinel feedback or collaboration, [open an issue](https://github.com/charlesfavourx/contract-sentinel/issues).

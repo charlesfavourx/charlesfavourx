@@ -1,41 +1,48 @@
 # Charles Favour
 
-Building practical developer tools and exploring how software systems fit together.
+**Python developer · Developer tools · Reliable local systems**
 
-[Projects](https://github.com/charlesfavourx?tab=repositories) · [Contract Sentinel](https://github.com/charlesfavourx/contract-sentinel)
+I build practical tools that make software behavior easier to understand: what an API change breaks, who owns a background job, why a feature is enabled, and where a workflow loses time.
 
-## Featured project
+[Browse projects](https://github.com/charlesfavourx?tab=repositories) · [Open-source contribution](https://github.com/Nudgen-Marketing/mermail-skills/pull/525)
 
-### [Contract Sentinel](https://github.com/charlesfavourx/contract-sentinel)
+## Selected work
 
-A Python command-line tool that helps API maintainers spot compatibility regressions between OpenAPI specifications before releasing changes.
+| Project | Problem it tackles | Engineering focus |
+| --- | --- | --- |
+| [Lantern](https://github.com/charlesfavourx/lantern) | Background workers crash or finish too late | SQLite transactions, fenced leases, retries, dead letters |
+| [Stillwater](https://github.com/charlesfavourx/stillwater) | Event histories need replay and integrity checks | Hash-linked journal, optimistic concurrency, projection checkpoints |
+| [Wayfinder](https://github.com/charlesfavourx/wayfinder) | Dependencies and shared resources delay delivery | Critical-path analysis, deterministic scheduling, Gantt reports |
+| [Switchyard](https://github.com/charlesfavourx/switchyard) | Feature decisions are hard to explain | Sticky cohorts, prerequisite flags, atomic snapshots, decision traces |
+| [Contract Sentinel](https://github.com/charlesfavourx/contract-sentinel) | API changes break callers unexpectedly | Directional OpenAPI compatibility analysis and CI reports |
 
-- **Directional analysis:** checks request inputs and response outputs against different compatibility rules.
-- **Schema traversal:** handles nested objects, arrays, and recursive local references.
-- **Release workflows:** produces text, JSON, and Markdown reports with configurable CI exit policies.
-- **Engineering foundation:** 13 initial regression tests, example specifications, documentation, and a Python version matrix in GitHub Actions.
+## Explore the details
 
-**Status:** early-stage open source. The supported checks and known limitations are documented in the repository.
+### Reliability under failure
+
+**Lantern** distinguishes a job's identity from a worker's authority to complete it. Expired or replaced lease tokens cannot acknowledge work. Its tests include contention across separate database connections.
+
+**Stillwater** separates event history from rebuildable projections. Verification catches changed payloads and broken links; externally pinned heads can also detect truncation. The documentation explains why hash chains alone are not proof against a full rewrite.
+
+### Explainable decisions
+
+**Wayfinder** reports dependency-only timing alongside a resource-constrained schedule, making its heuristic and lower-bound assumptions explicit.
+
+**Switchyard** returns the selected variant, rule outcomes, rollout bucket, and configuration revision. Its local dashboard lets you inspect how attributes and prerequisite flags change a decision.
+
+## Try a project
 
 ```sh
-git clone https://github.com/charlesfavourx/contract-sentinel.git
-cd contract-sentinel
-python -m contract_sentinel examples/before.json examples/after.json --format markdown
+git clone https://github.com/charlesfavourx/lantern.git
+cd lantern
+python -m lantern demo
+python -m unittest discover -s tests -v
 ```
 
-The example intentionally demonstrates a breaking response enum change and exits with status 1.
+The four local-systems projects use Python's standard library at runtime and include runnable examples, regression tests, design notes, packaging, and GitHub Actions workflows. They are early-stage implementations with documented limits, not claims of production adoption.
 
-## What I’m working on
+## Current interests
 
-- API contracts, compatibility checks, and developer experience.
-- Python command-line tools, regression tests, and useful technical documentation.
-- Learning from open-source projects and contributing focused, reproducible improvements.
-- Exploring Web3 and agent tooling through hands-on projects.
+API tooling, background work, event-driven design, deterministic systems, and useful open-source contributions. I also explore Web3 and agent tooling.
 
-## How I build
-
-Start with a concrete problem, ship a usable first version, document its boundaries, and improve it with tests and feedback.
-
-## Open-source interests
-
-Interested in documentation improvements, minimal bug reproductions, regression tests, and API tooling. For Contract Sentinel feedback or collaboration, [open an issue](https://github.com/charlesfavourx/contract-sentinel/issues).
+Feedback and focused contributions are welcome through each repository's issues.
